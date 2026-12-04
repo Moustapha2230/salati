@@ -1,0 +1,22 @@
+{
+  "name": "صلاتي · Salati",
+  "short_name": "صلاتي",
+  "description": "Heures de prière, Qibla, Coran, tasbih et adhkar, aux couleurs des ksour de Mauritanie.",
+  "lang": "fr",
+  "dir": "auto",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b1a10",
+  "theme_color": "#a8432a",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    { "src": "icons/icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icone-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Qibla", "url": "./qibla", "icons": [{ "src": "icons/icone.svg", "sizes": "any", "type": "image/svg+xml" }] },
+    { "name": "Tasbih", "url": "./tasbih", "icons": [{ "src": "icons/icone.svg", "sizes": "any", "type": "image/svg+xml" }] }
+  ]
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Icône « maskable » : fond plein, motif dans la zone sûre centrale (80 %) -->
+  <rect width="512" height="512" fill="#a8432a"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+    <circle cx="370" cy="132" r="44" fill="#f7efe2"/>
+    <circle cx="392" cy="116" r="38" fill="#a8432a"/>
+    <path d="M206 420L218 168h76l12 252z" fill="#f3e6cf"/>
+    <path d="M212 236h88M210 280h92M208 324h96M207 368h98" stroke="#c98b3a" stroke-width="6"/>
+    <path d="M248 210h16v28h-16z" fill="#2b1a10"/>
+    <path d="M214 170l8-20 8 20zM233 170l8-20 8 20zM252 170l4-20 4 20zM263 170l8-20 8 20zM282 170l8-20 8 20z" fill="#f3e6cf"/>
+    <g fill="#f7efe2" stroke="#2b1a10" stroke-width="2">
+      <ellipse cx="222" cy="140" rx="7" ry="9"/>
+      <ellipse cx="241" cy="140" rx="7" ry="9"/>
+      <ellipse cx="256" cy="140" rx="7" ry="9"/>
+      <ellipse cx="271" cy="140" rx="7" ry="9"/>
+      <ellipse cx="290" cy="140" rx="7" ry="9"/>
+    </g>
+    <path d="M60 420h392v14H60z" fill="#c98b3a"/>
+    <path d="M60 434h392v28H60z" fill="#f7efe2"/>
+    <path d="M60 462l14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28 14-28 14 28z" fill="#a8432a"/>
+  </g>
+</svg>

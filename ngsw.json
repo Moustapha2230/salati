@@ -1,0 +1,149 @@
+{
+  "configVersion": 1,
+  "timestamp": 1796408615946,
+  "index": "/salati/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/salati/chunk-335V5MIK.js",
+        "/salati/chunk-3EYKEWUF.js",
+        "/salati/chunk-46LVWVUC.js",
+        "/salati/chunk-6F4D5NXJ.js",
+        "/salati/chunk-AZNXF66D.js",
+        "/salati/chunk-BM2IMJWN.js",
+        "/salati/chunk-CRACVBEK.js",
+        "/salati/chunk-FIFJMJ7X.js",
+        "/salati/chunk-HV67U6L2.js",
+        "/salati/chunk-INPAWSLC.js",
+        "/salati/chunk-LX3QN4J3.js",
+        "/salati/chunk-MJP4NLCB.js",
+        "/salati/chunk-OCNJ574K.js",
+        "/salati/chunk-PIZMEQEL.js",
+        "/salati/chunk-RE6TIM42.js",
+        "/salati/chunk-S47HXAST.js",
+        "/salati/chunk-SORA4MAT.js",
+        "/salati/chunk-T4WLA4WN.js",
+        "/salati/chunk-T7VFAKDA.js",
+        "/salati/chunk-TVX2TGOS.js",
+        "/salati/chunk-UPBGPTFU.js",
+        "/salati/chunk-UZHCQJV3.js",
+        "/salati/chunk-WHUQ7CK3.js",
+        "/salati/chunk-WY7D3KL2.js",
+        "/salati/chunk-X5H7YVD3.js",
+        "/salati/chunk-ZHVVW5WH.js",
+        "/salati/favicon.svg",
+        "/salati/index.html",
+        "/salati/main-FUB67BPO.js",
+        "/salati/manifest.webmanifest",
+        "/salati/polyfills-5CFQRCPP.js",
+        "/salati/styles-IBW26HJT.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "contenu",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/salati/data/adhkar.json",
+        "/salati/data/sourates.json",
+        "/salati/icons/icone-maskable.svg",
+        "/salati/icons/icone.svg"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "audio",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/salati/audio/adhan.mp3"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "polices",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [],
+      "patterns": [
+        "https:\\/\\/fonts\\.googleapis\\.com\\/.*",
+        "https:\\/\\/fonts\\.gstatic\\.com\\/.*"
+      ]
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/salati/audio/adhan.mp3": "163cbee5733664bf8d12efdd277b3790140f048d",
+    "/salati/chunk-335V5MIK.js": "e3224a201907ec6f2a7d51e978ccd8417ca7bc39",
+    "/salati/chunk-3EYKEWUF.js": "d4dec967c6fc36e8d423dbee70d4e7016dd1c90a",
+    "/salati/chunk-46LVWVUC.js": "3085966703241272f254d813a5333415e42c85d9",
+    "/salati/chunk-6F4D5NXJ.js": "d947b35a331e910247382ec65a48cd4fecd0bf1c",
+    "/salati/chunk-AZNXF66D.js": "836c5139a55c4403858724c0619f9df92db80557",
+    "/salati/chunk-BM2IMJWN.js": "c78bd8e9bf8e315c14440c7aeda6cc8b2be52279",
+    "/salati/chunk-CRACVBEK.js": "b0aaf6d1f1032a0b6c24ba36029e8719ca7d3543",
+    "/salati/chunk-FIFJMJ7X.js": "8941b20b988adf82e50f4f260ec84d24c20211e0",
+    "/salati/chunk-HV67U6L2.js": "0edd5a56b0f3c9b8bf1d7f92270dca9dc7f6768b",
+    "/salati/chunk-INPAWSLC.js": "815af90a52e67cbd89f3dd92dfba55e24dc3fe9c",
+    "/salati/chunk-LX3QN4J3.js": "356d61631e9db1830d859083e7aa5525e2ecb48d",
+    "/salati/chunk-MJP4NLCB.js": "96682474c99c88d1754752c83459f011bd919fe4",
+    "/salati/chunk-OCNJ574K.js": "fd34c4cdadfacb43f20aff652d3c2242b702ca4a",
+    "/salati/chunk-PIZMEQEL.js": "773aed210f33abd5354880371c367d42a2dd789e",
+    "/salati/chunk-RE6TIM42.js": "90f4146475ba0af42c6e6beb80a67d2e2f9a0d13",
+    "/salati/chunk-S47HXAST.js": "092441b39ae7e86d1badb8f634f72ed654ef6462",
+    "/salati/chunk-SORA4MAT.js": "28d52ff1fe9d10474169d825a6db57a938e7bb40",
+    "/salati/chunk-T4WLA4WN.js": "8f6a68359eaa329c98eb645e4551c65861898711",
+    "/salati/chunk-T7VFAKDA.js": "686199b26d7784ce02c94eacbc1750a643df98c1",
+    "/salati/chunk-TVX2TGOS.js": "db7be85b024ae4379065652b591da46b960a5428",
+    "/salati/chunk-UPBGPTFU.js": "de4d032b8698803a3c0b66c56896d2b83e1fba82",
+    "/salati/chunk-UZHCQJV3.js": "665910d2d6a675a5517d0a80c43e1a4870244899",
+    "/salati/chunk-WHUQ7CK3.js": "cfc7337b785e9095e9c3df2853fc5150a4c43b70",
+    "/salati/chunk-WY7D3KL2.js": "4b4d6b142bb47e8f640060600e9bdb02b8846457",
+    "/salati/chunk-X5H7YVD3.js": "451495c9d3cb3375173f9232b39e1655f070ea78",
+    "/salati/chunk-ZHVVW5WH.js": "2d5495ac418374eab977f02c587b43c271adf4f8",
+    "/salati/data/adhkar.json": "496d97b1c2b7af0b222ffcddceac80297aaf8154",
+    "/salati/data/sourates.json": "e803ecd52bc78dcb2ea18236084cd4c67a9889bf",
+    "/salati/favicon.svg": "53e37896e1d1126c80011aecf5668e245e38515a",
+    "/salati/icons/icone-maskable.svg": "2e97d70d642129037c681c3e8046e8e1efb0c5dc",
+    "/salati/icons/icone.svg": "e7479a022c3858cb222507a851028dd302cc4adf",
+    "/salati/index.html": "98b24cfe094f99cdf1e7e9947ff94c7a0ccbd0f2",
+    "/salati/main-FUB67BPO.js": "39ac8122a552bcbb453f7895ab068c25a979483d",
+    "/salati/manifest.webmanifest": "436c0c2af856a05233cfc05349eb528c1bbae0ca",
+    "/salati/polyfills-5CFQRCPP.js": "f2241e9a25858f895ce299d15f6f22e849e2fd72",
+    "/salati/styles-IBW26HJT.css": "ff5127bc20a10b67f4d3b363aee280d629102053"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
