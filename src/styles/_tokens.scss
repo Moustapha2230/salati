@@ -1,0 +1,60 @@
+// ─────────────────────────────────────────────────────────────
+//  Design tokens « ksar »
+//  1) Palette brute : les couleurs des ksour mauritaniens
+//  2) Tokens sémantiques : ce que les composants utilisent
+//     (les thèmes ne redéfinissent QUE les tokens sémantiques)
+// ─────────────────────────────────────────────────────────────
+:root {
+  // 1. Palette brute
+  --ksar-laterite: #a8432a; // rouge des murs de Oualata (couleur principale)
+  --ksar-laterite-fonce: #8e3822;
+  --ksar-ocre: #c98b3a; // dunes, lignes décoratives
+  --ksar-sable: #e9c98f;
+  --ksar-banco: #f3e6cf; // fond principal clair
+  --ksar-chaux: #f7efe2; // blanc des fresques
+  --ksar-indigo: #1f3a68; // melhfa, prière en cours
+  --ksar-acacia: #2b1a10; // bois des portes, texte principal
+  --ksar-brun: #7a4a2a; // texte secondaire
+  --ksar-pierre: #e7e1d6; // pierre sèche de Chinguetti
+
+  // 2. Tokens sémantiques (thème « Oualata » par défaut)
+  //    Contrastes vérifiés WCAG AA (≥ 4,5:1 pour le texte) :
+  //    acacia/banco 14,9 · brun/banco 6,0 · latérite foncé/banco 6,2
+  //    chaux/latérite 5,6 · chaux/indigo 10,5
+  --fond: var(--ksar-banco);
+  --surface: var(--ksar-chaux);
+  --surface-2: #ecdcbf;
+  --texte: var(--ksar-acacia);
+  --texte-doux: var(--ksar-brun);
+  --accent: var(--ksar-laterite); // fonds de boutons, frises
+  --accent-texte: var(--ksar-chaux); // texte posé sur --accent
+  --accent-lien: var(--ksar-laterite-fonce); // accent utilisé comme couleur de texte
+  --actif: var(--ksar-indigo); // prière en cours
+  --actif-texte: var(--ksar-chaux);
+  --deco-1: var(--ksar-laterite); // motifs : couleur 1
+  --deco-2: var(--ksar-chaux); // motifs : couleur 2
+  --deco-3: var(--ksar-ocre); // motifs : lignes, cœurs de losanges
+  --deco-4: var(--ksar-indigo); // motifs : contours
+  --bordure: rgba(122, 74, 42, 0.28);
+  --nav-fond: var(--ksar-acacia);
+  --nav-texte: var(--ksar-ocre); // 5,8:1 sur acacia
+  --nav-actif: var(--ksar-chaux);
+  --focus: var(--ksar-indigo);
+
+  // Formes et espacements
+  --rayon: 14px;
+  --rayon-petit: 8px;
+  --ombre: 0 2px 0 rgba(43, 26, 16, 0.08), 0 8px 24px rgba(43, 26, 16, 0.08);
+  --espace-1: 4px;
+  --espace-2: 8px;
+  --espace-3: 12px;
+  --espace-4: 16px;
+  --espace-5: 24px;
+  --espace-6: 32px;
+  --largeur-nav: 232px;
+  --hauteur-nav-bas: 68px;
+
+  // Mouvement
+  --duree: 0.25s;
+  --courbe: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

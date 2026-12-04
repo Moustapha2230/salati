@@ -1,0 +1,63 @@
+<app-en-tete [titre]="t().tasbihTitre" [sousTitre]="t().tasbihSousTitre" />
+
+<div class="objectif" role="radiogroup" [attr.aria-label]="t().objectif">
+  @for (o of [33, 99]; track o) {
+    <button
+      type="button"
+      role="radio"
+      class="choix"
+      [attr.aria-checked]="objectif() === o"
+      (click)="choisirObjectif(o === 33 ? 33 : 99)"
+    >
+      <span class="chiffres">{{ o }}</span>
+    </button>
+  }
+</div>
+
+<div class="chapelet">
+  <!-- Perles de cuir en cercle -->
+  <svg class="perles" viewBox="-150 -150 300 300" aria-hidden="true" focusable="false">
+    <circle r="130" class="fil" />
+    @for (p of perles; track $index) {
+      <g [class.comptee]="$index < dansBloc()" [class.derniere]="$index === dansBloc() - 1">
+        <circle [attr.cx]="p.x" [attr.cy]="p.y" r="8.5" class="perle" />
+        <circle [attr.cx]="p.x - 2.5" [attr.cy]="p.y - 2.5" r="2.2" class="reflet" />
+      </g>
+    }
+    <!-- Le pompon (repère du début) -->
+    <path d="M0 -146l7 -4l-7 -4l-7 4Z" class="pompon" />
+  </svg>
+
+  <!-- Grand bouton rond -->
+  <button
+    type="button"
+    class="bouton-compter"
+    (click)="compter()"
+    [attr.aria-label]="t().compter + ' — ' + t().compteurAria(compte(), objectif())"
+  >
+    <span class="formule titre-arabe" lang="ar">{{ formule().ar }}</span>
+    <span class="compte chiffres" aria-hidden="true">{{ compte() }}</span>
+    <span class="sur chiffres" aria-hidden="true">/ {{ objectif() }}</span>
+  </button>
+</div>
+
+<!-- Frise de triangles qui se remplit -->
+<svg class="frise" [attr.viewBox]="'0 0 330 ' + rangees().length * 22" aria-hidden="true" focusable="false">
+  @for (r of rangees(); track r) {
+    @for (i of triangles; track i) {
+      <path
+        [attr.d]="'M' + i * 10 + ' ' + (r * 22 + 18) + 'l5 -14l5 14Z'"
+        class="triangle"
+        [class.plein]="remplie(r, i)"
+      />
+    }
+  }
+</svg>
+
+<p class="tours">{{ t().tours(tours()) }}</p>
+<p class="visually-hidden" role="status">{{ annonce() }}</p>
+
+<div class="actions">
+  <button type="button" appBouton variante="contour" (click)="reinitialiser()">{{ t().reinitialiser }}</button>
+</div>
+<p class="info">{{ t().vibrationInfo }}</p>

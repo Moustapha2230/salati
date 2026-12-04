@@ -1,0 +1,46 @@
+[
+  {
+    "numero": 1,
+    "nomAr": "الفاتحة",
+    "nomFr": "Al-Fatiha",
+    "sens": "L’Ouverture",
+    "revelation": "mecquoise",
+    "versets": [
+      { "numero": 1, "texte": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "traduction": "Au nom d’Allah, le Tout Miséricordieux, le Très Miséricordieux." },
+      { "numero": 2, "texte": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "traduction": "Louange à Allah, Seigneur des mondes," },
+      { "numero": 3, "texte": "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "traduction": "le Tout Miséricordieux, le Très Miséricordieux," },
+      { "numero": 4, "texte": "مَٰلِكِ يَوْمِ ٱلدِّينِ", "traduction": "Maître du Jour de la rétribution." },
+      { "numero": 5, "texte": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "traduction": "C’est Toi seul que nous adorons, et c’est Toi seul dont nous implorons le secours." },
+      { "numero": 6, "texte": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "traduction": "Guide-nous sur le droit chemin," },
+      { "numero": 7, "texte": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", "traduction": "le chemin de ceux que Tu as comblés de Tes bienfaits, non pas de ceux qui ont encouru Ta colère, ni des égarés." }
+    ]
+  },
+  {
+    "numero": 112,
+    "nomAr": "الإخلاص",
+    "nomFr": "Al-Ikhlas",
+    "sens": "Le Monothéisme pur",
+    "revelation": "mecquoise",
+    "versets": [
+      { "numero": 1, "texte": "قُلْ هُوَ ٱللَّهُ أَحَدٌ", "traduction": "Dis : « Il est Allah, Unique." },
+      { "numero": 2, "texte": "ٱللَّهُ ٱلصَّمَدُ", "traduction": "Allah, l’Absolu, vers qui l’on se tourne en tout besoin." },
+      { "numero": 3, "texte": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "traduction": "Il n’a jamais engendré et n’a pas été engendré," },
+      { "numero": 4, "texte": "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ", "traduction": "et nul n’est égal à Lui. »" }
+    ]
+  },
+  {
+    "numero": 114,
+    "nomAr": "الناس",
+    "nomFr": "An-Nas",
+    "sens": "Les Hommes",
+    "revelation": "mecquoise",
+    "versets": [
+      { "numero": 1, "texte": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", "traduction": "Dis : « Je cherche refuge auprès du Seigneur des hommes," },
+      { "numero": 2, "texte": "مَلِكِ ٱلنَّاسِ", "traduction": "le Souverain des hommes," },
+      { "numero": 3, "texte": "إِلَٰهِ ٱلنَّاسِ", "traduction": "le Dieu des hommes," },
+      { "numero": 4, "texte": "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ", "traduction": "contre le mal du tentateur furtif," },
+      { "numero": 5, "texte": "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ", "traduction": "qui souffle le mal dans les cœurs des hommes," },
+      { "numero": 6, "texte": "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", "traduction": "qu’il soit djinn ou humain. »" }
+    ]
+  }
+]

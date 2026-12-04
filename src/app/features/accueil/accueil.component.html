@@ -1,0 +1,104 @@
+<app-en-tete [titre]="nomLieu()" [sousTitre]="dates()">
+  <div class="actions">
+    <button type="button" appBouton variante="contour" (click)="partage.partager()">
+      <span aria-hidden="true">↗</span> {{ t().partager }}
+    </button>
+    <a appBouton variante="contour" routerLink="/parametres">{{ t().changerVille }}</a>
+  </div>
+</app-en-tete>
+
+<p class="statut-partage" role="status" aria-live="polite">{{ messagePartage() }}</p>
+
+<!-- Adhan : le navigateur exige un clic avant de jouer un son -->
+@if (adhan.bloque()) {
+  <div class="bandeau" role="alert">
+    <span>{{ t().sonBloque }}</span>
+    <button type="button" appBouton variante="plein" (click)="adhan.jouer()">🔊 {{ t().activerSon }}</button>
+  </div>
+} @else if (adhan.enLecture()) {
+  <div class="bandeau" role="status">
+    <span>{{ t().adhanEnCours }}</span>
+    <button type="button" appBouton variante="plein" (click)="adhan.arreter()">■ {{ t().arreter }}</button>
+  </div>
+}
+
+<!-- Prochaine prière : grand nom arabe et compte à rebours (signal mis à jour chaque seconde) -->
+@if (prieres.prochaine(); as p) {
+  <app-arche-niche class="prochaine entree" fond="var(--accent)" couleur="var(--deco-3)" accent="var(--accent-texte)">
+    <p class="etiquette">{{ t().prochainePriere }}</p>
+    <p class="nom-ar titre-arabe" lang="ar">{{ p.horaire.nomAr }}</p>
+    <p class="nom-fr">
+      <span lang="fr">{{ p.horaire.nomFr }}</span> ·
+      <span class="chiffres">{{ p.horaire.heure }}</span>
+      @if (p.demain) {
+        <span> ({{ t().demain }})</span>
+      }
+    </p>
+    <p class="dans">{{ t().dans }}</p>
+    <p
+      class="compte chiffres"
+      role="timer"
+      [attr.aria-label]="t().tempsRestantAria(nomProchaine(), prieres.compteARebours())"
+    >
+      {{ prieres.compteARebours() }}
+    </p>
+  </app-arche-niche>
+}
+
+<app-losange [separateur]="true" />
+
+<div class="grille">
+  <app-carte [titre]="t().laJournee">
+    <app-horloge-niche
+      [horaires]="prieres.horaires()"
+      [progression]="prieres.progressionJour()"
+      [maintenant]="prieres.maintenant()"
+      [prochaine]="prieres.prochaine()?.horaire?.cle ?? null"
+      [heure]="prieres.heureLocale()"
+      [legende]="t().heureLocale"
+      [description]="descriptionHorloge()"
+    />
+  </app-carte>
+
+  <app-carte [titre]="t().horairesDuJour">
+    <ol class="horaires">
+      @for (h of prieres.horaires(); track h.cle) {
+        <li
+          [class.courante]="h.cle === prieres.courante()"
+          [class.chourouq]="!h.estPriere"
+          [class.passee]="h.date.getTime() <= prieres.maintenant().getTime() && h.cle !== prieres.courante()"
+          [attr.aria-current]="h.cle === prieres.courante() ? 'time' : null"
+        >
+          <span class="nom-fr" lang="fr">{{ h.nomFr }}</span>
+          <span class="nom-ar titre-arabe" lang="ar">{{ h.nomAr }}</span>
+          <span class="heure chiffres">{{ h.heure }}</span>
+          @if (h.cle === prieres.courante()) {
+            <span class="badge">{{ t().enCours }}</span>
+          }
+        </li>
+      }
+    </ol>
+    <p class="source" [class.hors-ligne]="prieres.source() === 'local'" role="status">
+      {{ texteSource() }}<br />
+      <span class="chiffres">{{ coordonnees() }}</span>
+    </p>
+  </app-carte>
+</div>
+
+<app-losange [separateur]="true" />
+
+<nav class="plus" [attr.aria-label]="t().plusTitre">
+  <h2 class="titre-plus">{{ t().plusTitre }}</h2>
+  <ul>
+    @for (l of liensPlus(); track l.chemin) {
+      <li>
+        <a class="lien-adhkar" [routerLink]="l.chemin">
+          <span
+            ><span class="signe" aria-hidden="true">{{ l.signe }}</span> {{ l.libelle }}</span
+          >
+          <span aria-hidden="true" class="fleche">←</span>
+        </a>
+      </li>
+    }
+  </ul>
+</nav>

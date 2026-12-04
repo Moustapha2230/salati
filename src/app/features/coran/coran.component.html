@@ -1,0 +1,102 @@
+@switch (donnees().etat) {
+  @case ('chargement') {
+    <p role="status">{{ t().chargement }}</p>
+  }
+  @case ('erreur') {
+    <p role="alert">{{ t().erreurChargement }}</p>
+  }
+  @default {
+    @if (selection(); as s) {
+      <!-- ── Lecture d'une sourate ── -->
+      <nav class="barre-lecture" [attr.aria-label]="t().sourates">
+        <a appBouton variante="discret" routerLink="/coran">{{ t().retourSourates }}</a>
+        <label class="bascule">
+          <input type="checkbox" [checked]="traduction()" (change)="basculerTraduction()" />
+          {{ t().afficherTraduction }}
+        </label>
+      </nav>
+
+      <article class="manuscrit" [attr.aria-labelledby]="'sourate-' + s.numero">
+        <app-bordure-cuir>
+          <header class="entete-sourate">
+            <h1 class="titre-arabe" lang="ar" dir="rtl" [id]="'sourate-' + s.numero">سورة {{ s.nomAr }}</h1>
+            <p class="sous-titre">{{ s.numero }}. {{ s.nomFr }} — {{ s.sens }}</p>
+          </header>
+
+          <app-losange [separateur]="true" [taille]="18" />
+
+          @if (s.numero !== 1 && s.numero !== 9) {
+            <p class="basmala arabe" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+          }
+
+          <ol class="versets">
+            @for (v of s.versets; track v.numero) {
+              <li [id]="'v' + v.numero" [class.marque]="estMarque(s.numero, v.numero)">
+                <p class="texte arabe" lang="ar" dir="rtl">
+                  {{ v.texte }} <span class="numero">﴿{{ numeroArabe(v.numero) }}﴾</span>
+                </p>
+                @if (traduction()) {
+                  <p class="traduction" lang="fr" dir="ltr">{{ v.numero }}. {{ v.traduction }}</p>
+                }
+                <button
+                  type="button"
+                  class="signet"
+                  [attr.aria-pressed]="estMarque(s.numero, v.numero)"
+                  [attr.aria-label]="t().placerMarque(v.numero)"
+                  (click)="placerMarque(s.numero, v.numero)"
+                >
+                  <svg viewBox="0 0 16 22" aria-hidden="true" focusable="false"><path d="M2 1h12v20l-6-5-6 5z" /></svg>
+                  @if (estMarque(s.numero, v.numero)) {
+                    <span>{{ t().marqueIci }}</span>
+                  }
+                </button>
+              </li>
+            }
+          </ol>
+        </app-bordure-cuir>
+      </article>
+
+      <nav class="voisines" [attr.aria-label]="t().sourates">
+        @if (voisines().precedente; as p) {
+          <a appBouton variante="contour" [routerLink]="['/coran', p.numero]"
+            >{{ t().souratePrecedente }} · {{ p.nomFr }}</a
+          >
+        }
+        @if (voisines().suivante; as n) {
+          <a appBouton variante="contour" [routerLink]="['/coran', n.numero]"
+            >{{ t().sourateSuivante }} · {{ n.nomFr }}</a
+          >
+        }
+      </nav>
+    } @else {
+      <!-- ── Liste des sourates ── -->
+      <app-en-tete [titre]="t().coranTitre" [sousTitre]="t().coranSousTitre">
+        @if (marque()) {
+          <button type="button" appBouton (click)="reprendre()">{{ t().reprendre }}</button>
+        }
+      </app-en-tete>
+
+      <app-bordure-cuir>
+        <h2 class="titre-liste">{{ t().sourates }}</h2>
+        <ul class="liste">
+          @for (s of sourates(); track s.numero) {
+            <li>
+              <a [routerLink]="['/coran', s.numero]">
+                <span class="rang chiffres">{{ s.numero }}</span>
+                <span class="noms">
+                  <span class="nom-fr">{{ s.nomFr }}</span>
+                  <span class="details"
+                    >{{ s.sens }} · {{ t().nbVersets(s.versets.length) }} ·
+                    {{ s.revelation === 'mecquoise' ? t().mecquoise : t().medinoise }}</span
+                  >
+                </span>
+                <span class="nom-ar titre-arabe" lang="ar">{{ s.nomAr }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </app-bordure-cuir>
+      <p class="note">{{ t().noteCoran }}</p>
+    }
+  }
+}

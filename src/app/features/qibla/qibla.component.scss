@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  overflow-x: clip; // la rosace tournée ne doit pas élargir la page
+}
+
+.boussole {
+  position: relative;
+  width: min(86vw, 340px);
+  aspect-ratio: 1;
+  margin: var(--espace-5) auto var(--espace-4);
+  direction: ltr; // une boussole ne se retourne pas en arabe
+}
+
+.cadran,
+.rosace {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s linear;
+}
+
+.cadran {
+  width: 100%;
+  height: 100%;
+}
+
+.anneau {
+  fill: var(--surface);
+  stroke: var(--bordure);
+  stroke-width: 2;
+}
+
+.trait {
+  stroke: var(--texte-doux);
+  stroke-width: 1.2;
+}
+
+.trait.fort {
+  stroke: var(--deco-1);
+  stroke-width: 3;
+}
+
+.nord {
+  font-family: var(--police-ui);
+  font-size: 22px;
+  font-weight: 700;
+  fill: var(--accent-lien);
+}
+
+.rosace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  app-rosace {
+    width: 74%;
+  }
+}
+
+// Petite Kaaba (un cube noir, motif géométrique) au bout du pétale de la Qibla
+.kaaba {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  background: var(--ksar-acacia);
+  border-top: 4px solid var(--ksar-ocre);
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+// Repère fixe du haut du téléphone
+.index {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  margin-left: -9px;
+  border: 9px solid transparent;
+  border-top: 14px solid var(--texte-doux);
+}
+
+.aligne .index {
+  border-top-color: var(--actif);
+}
+
+.message {
+  min-height: 3em;
+  text-align: center;
+  font-weight: 600;
+  max-width: 520px;
+  margin: 0 auto var(--espace-4);
+}
+
+.aligne + .message {
+  color: var(--accent-lien);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--espace-5);
+}
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--espace-4);
+
+  p {
+    margin: 0;
+  }
+}
+
+.libelle {
+  font-weight: 600;
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.valeur {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--accent-lien);
+}
+
+.aide {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

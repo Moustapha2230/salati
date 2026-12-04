@@ -1,0 +1,15 @@
+<div class="app" [dir]="i18n.dir()" [class.plein-ecran]="pleinEcran()">
+  @if (!pleinEcran()) {
+    <a class="lien-evitement" href="#contenu" (click)="allerAuContenu($event)">{{ i18n.t().allerAuContenu }}</a>
+    <app-barre-navigation />
+  }
+
+  <main id="contenu" #principal tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <!-- Suite de l'écran d'ouverture : la porte s'ouvre sur l'accueil -->
+  @if (splash.porteOuverture()) {
+    <app-porte-acacia mode="ouverture" (fini)="splash.porteOuverture.set(false)" />
+  }
+</div>

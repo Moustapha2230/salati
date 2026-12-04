@@ -1,0 +1,107 @@
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+.titre-mois {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--accent-lien);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.fleche {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+// les flèches suivent le sens de lecture
+:host-context([dir='rtl']) .fleche {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.centre {
+  text-align: center;
+  margin: var(--espace-2) 0 0;
+}
+
+.defilement {
+  margin-top: var(--espace-4);
+  overflow: auto;
+  max-height: 70vh;
+  border-radius: var(--rayon-petit);
+  border: 1px solid var(--bordure);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--accent);
+  color: var(--accent-texte);
+  font-weight: 700;
+}
+
+tbody th {
+  text-align: start;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--surface-2);
+}
+
+tbody tr.vendredi th {
+  color: var(--accent-lien);
+}
+
+tbody tr.aujourdhui {
+  background: var(--actif);
+  color: var(--actif-texte);
+
+  th {
+    color: inherit;
+  }
+}
+
+.chourouq {
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+.hegire {
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+
+  &.debut {
+    font-weight: 700;
+    color: var(--accent-lien);
+  }
+
+  .aujourdhui & {
+    color: inherit;
+  }
+}
+
+.aide {
+  margin: var(--espace-3) 0 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

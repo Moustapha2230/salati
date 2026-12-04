@@ -1,0 +1,53 @@
+<app-en-tete [titre]="t().adhkarTitre" [sousTitre]="t().adhkarSousTitre" />
+
+<div class="outils">
+  <div class="onglets" role="radiogroup" [attr.aria-label]="t().adhkarSousTitre">
+    <button type="button" role="radio" [attr.aria-checked]="moment() === 'matin'" (click)="choisir('matin')">
+      {{ t().matin }}
+    </button>
+    <button type="button" role="radio" [attr.aria-checked]="moment() === 'soir'" (click)="choisir('soir')">
+      {{ t().soir }}
+    </button>
+  </div>
+  <button type="button" appBouton variante="discret" (click)="reinitialiser()">{{ t().reinitialiser }}</button>
+</div>
+<p class="aide">{{ t().toucherPourCompter }}</p>
+
+@switch (donnees().etat) {
+  @case ('chargement') {
+    <p role="status">{{ t().chargement }}</p>
+  }
+  @case ('erreur') {
+    <p role="alert">{{ t().erreurChargement }}</p>
+  }
+  @default {
+    <ul class="cartes">
+      @for (c of cartes(); track c.id) {
+        <li>
+          <app-arche-niche [class.termine]="c.restant === 0">
+            <p class="arabe" lang="ar" dir="rtl">{{ c.arabe }}</p>
+            <p class="traduction" lang="fr" dir="ltr">{{ c.traduction }}</p>
+            <div class="pied">
+              <span class="source">{{ c.source }} · {{ t().repetitions(c.repetitions) }}</span>
+              <button
+                type="button"
+                class="compteur"
+                [disabled]="c.restant === 0"
+                [attr.aria-label]="
+                  (c.restant === 0 ? t().termine : t().restant(c.restant)) + ' — ' + c.traduction.slice(0, 40)
+                "
+                (click)="compter(c)"
+              >
+                @if (c.restant === 0) {
+                  ✓ {{ t().termine }}
+                } @else {
+                  <span class="chiffres">{{ c.restant }}</span>
+                }
+              </button>
+            </div>
+          </app-arche-niche>
+        </li>
+      }
+    </ul>
+  }
+}

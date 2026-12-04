@@ -1,0 +1,87 @@
+:host {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+.choix {
+  display: grid;
+  gap: var(--espace-4);
+}
+
+@media (min-width: 700px) {
+  .choix {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.recherche {
+  margin-top: var(--espace-3);
+}
+
+.centre {
+  text-align: center;
+  margin: var(--espace-3) 0 0;
+}
+
+.defilement {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+thead th {
+  color: var(--accent-lien);
+  border-bottom: 2px solid var(--bordure);
+}
+
+tbody th {
+  text-align: start;
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-weight: 600;
+
+  .titre-arabe {
+    font-size: 1.15rem;
+  }
+}
+
+tbody tr {
+  border-bottom: 1px dotted var(--bordure);
+}
+
+tr.chourouq {
+  opacity: 0.75;
+}
+
+.heure {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ecart {
+  font-weight: 600;
+  color: var(--texte-doux);
+
+  &.plus,
+  &.moins {
+    color: var(--accent-lien);
+  }
+}
+
+.aide {
+  margin: var(--espace-3) 0 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

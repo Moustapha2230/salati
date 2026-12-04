@@ -1,0 +1,76 @@
+<app-en-tete [titre]="t().qiblaTitre" [sousTitre]="t().qiblaSousTitre" />
+
+<div class="boussole" [class.aligne]="aligne()">
+  <!-- Cadran : graduations et « N », tourne pour montrer le vrai nord -->
+  <svg
+    class="cadran"
+    viewBox="-160 -160 320 320"
+    aria-hidden="true"
+    focusable="false"
+    [style.transform]="'rotate(' + rotationCadran() + 'deg)'"
+  >
+    <circle r="152" class="anneau" />
+    @for (g of graduations; track g) {
+      <line
+        x1="0"
+        y1="-152"
+        x2="0"
+        [attr.y2]="g % 90 === 0 ? -138 : -145"
+        [attr.transform]="'rotate(' + g + ')'"
+        class="trait"
+        [class.fort]="g % 90 === 0"
+      />
+    }
+    <text x="0" y="-122" text-anchor="middle" class="nord">{{ t().nord }}</text>
+  </svg>
+
+  <!-- Rosace : son pétale du haut indique la Qibla ; il s'allume en indigo une fois aligné -->
+  <div class="rosace" [style.transform]="'rotate(' + rotationRosace() + 'deg)'">
+    <app-rosace [taille]="250" [petaleActif]="aligne() ? 0 : null" />
+    <span class="kaaba" aria-hidden="true"></span>
+  </div>
+
+  <!-- Repère fixe : le haut du téléphone -->
+  <span class="index" aria-hidden="true"></span>
+</div>
+
+<p class="message" role="status">
+  @switch (etat()) {
+    @case ('active') {
+      {{ aligne() ? t().aligne : t().tourner }}
+    }
+    @case ('indisponible') {
+      {{ t().capteurIndisponible(prieres.qibla()) }}
+    }
+    @case ('refusee') {
+      {{ t().capteurRefuse }} {{ t().capteurIndisponible(prieres.qibla()) }}
+    }
+    @case ('attente') {
+      {{ t().chargement }}
+    }
+  }
+</p>
+
+@if (etat() === 'inactive') {
+  <div class="actions">
+    <button type="button" appBouton (click)="activer()">{{ t().activerBoussole }}</button>
+  </div>
+}
+
+<div class="infos">
+  <app-carte>
+    <p class="libelle">{{ t().angle }}</p>
+    <p class="valeur chiffres">{{ prieres.qibla() }}°</p>
+    <p class="aide">{{ t().depuisNord }}</p>
+  </app-carte>
+  <app-carte>
+    <p class="libelle">{{ t().distance }}</p>
+    <p class="valeur chiffres">{{ prieres.distanceMecque().toLocaleString('fr-FR') }} km</p>
+  </app-carte>
+  @if (cap() !== null) {
+    <app-carte>
+      <p class="libelle">{{ t().cap }}</p>
+      <p class="valeur chiffres">{{ cap()!.toFixed(0) }}°</p>
+    </app-carte>
+  }
+</div>

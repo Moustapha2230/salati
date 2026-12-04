@@ -1,0 +1,24 @@
+# Déploiement sur Netlify : relier le dépôt, Netlify lit ce fichier.
+[build]
+  command = "npm run build"
+  publish = "dist/salati/browser"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Application à page unique : toute URL inconnue renvoie index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Le service worker doit toujours être revérifié pour recevoir les mises à jour
+[[headers]]
+  for = "/ngsw-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/ngsw.json"
+  [headers.values]
+    Cache-Control = "no-cache"

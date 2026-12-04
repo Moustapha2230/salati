@@ -1,0 +1,164 @@
+:host {
+  display: block;
+  text-align: center;
+}
+
+.objectif {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  gap: 4px;
+}
+
+.choix {
+  min-width: 64px;
+  min-height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--texte-doux);
+
+  &[aria-checked='true'] {
+    background: var(--accent);
+    color: var(--accent-texte);
+  }
+}
+
+// ── Chapelet ─────────────────────────────────────────────────
+.chapelet {
+  position: relative;
+  width: min(88vw, 360px);
+  aspect-ratio: 1;
+  margin: var(--espace-5) auto;
+}
+
+.perles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fil {
+  fill: none;
+  stroke: var(--texte-doux);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}
+
+// Perles de cuir : brun, avec un reflet
+.perle {
+  fill: var(--surface-2);
+  stroke: var(--ksar-brun);
+  stroke-width: 1.6;
+  transition: fill 0.2s ease;
+}
+
+.reflet {
+  fill: #fff;
+  opacity: 0.35;
+}
+
+.comptee .perle {
+  fill: var(--ksar-brun);
+}
+
+.derniere .perle {
+  fill: var(--ksar-ocre);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: perle 0.3s ease-out;
+}
+
+.pompon {
+  fill: var(--deco-1);
+}
+
+@keyframes perle {
+  from {
+    transform: scale(1.5);
+  }
+}
+
+// ── Grand bouton rond ────────────────────────────────────────
+.bouton-compter {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  border: 6px solid var(--deco-3);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.18), transparent 55%), var(--accent);
+  color: var(--accent-texte);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow:
+    0 10px 30px rgba(43, 26, 16, 0.3),
+    inset 0 0 0 3px rgba(247, 239, 226, 0.25);
+  transition: transform 0.12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.formule {
+  font-size: clamp(1.3rem, 1rem + 1.5vw, 1.7rem);
+  line-height: 1.4;
+}
+
+.compte {
+  font-size: clamp(2.6rem, 2rem + 3vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sur {
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+// ── Frise de triangles ───────────────────────────────────────
+.frise {
+  display: block;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  direction: ltr;
+}
+
+:host-context([dir='rtl']) .frise {
+  transform: scaleX(-1); // en arabe, la frise se remplit de droite à gauche
+}
+
+.triangle {
+  fill: none;
+  stroke: var(--deco-1);
+  stroke-width: 1;
+  transition: fill 0.2s ease;
+}
+
+.triangle.plein {
+  fill: var(--deco-1);
+}
+
+.tours {
+  font-weight: 700;
+  color: var(--accent-lien);
+  margin: var(--espace-3) 0;
+}
+
+.actions {
+  margin: var(--espace-4) 0 var(--espace-2);
+}
+
+.info {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

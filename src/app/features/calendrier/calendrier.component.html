@@ -1,0 +1,67 @@
+<app-en-tete [titre]="t().calendrierTitre" [sousTitre]="nomLieu()" />
+
+<app-carte>
+  <div class="navigation">
+    <button type="button" appBouton variante="contour" (click)="changerMois(-1)" [attr.aria-label]="t().moisPrecedent">
+      <span aria-hidden="true" class="fleche">‹</span>
+    </button>
+    <h2 class="titre-mois" aria-live="polite">{{ titreMois() }}</h2>
+    <button type="button" appBouton variante="contour" (click)="changerMois(1)" [attr.aria-label]="t().moisSuivant">
+      <span aria-hidden="true" class="fleche">›</span>
+    </button>
+  </div>
+  @if (decalage() !== 0) {
+    <p class="centre">
+      <button type="button" appBouton variante="discret" (click)="decalage.set(0)">{{ t().moisActuel }}</button>
+    </p>
+  }
+
+  <div class="defilement" tabindex="0" role="region" [attr.aria-label]="titreMois()">
+    <table>
+      <caption class="visually-hidden">
+        {{
+          t().calendrierTitre
+        }}
+        –
+        {{
+          titreMois()
+        }}
+        –
+        {{
+          nomLieu()
+        }}
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">{{ t().colDate }}</th>
+          <th scope="col">{{ t().colHegire }}</th>
+          @for (c of cles; track c) {
+            <th scope="col" [class.chourouq]="c === 'chourouq'">{{ nom(c) }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of lignes(); track l.cle) {
+          <tr
+            [class.aujourdhui]="l.aujourdhui"
+            [class.vendredi]="l.vendredi"
+            [attr.aria-current]="l.aujourdhui ? 'date' : null"
+          >
+            <th scope="row">
+              {{ l.dateCourte }}
+              @if (l.aujourdhui) {
+                <span class="visually-hidden">({{ t().aujourdhui }})</span>
+              }
+            </th>
+            <td class="hegire" [class.debut]="l.debutMoisHegire">{{ l.hegire }}</td>
+            @for (c of cles; track c) {
+              <td class="chiffres" [class.chourouq]="c === 'chourouq'">{{ l.heures[c] }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="aide">{{ t().calendrierAide }}</p>
+</app-carte>

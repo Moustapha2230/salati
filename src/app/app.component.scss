@@ -1,0 +1,54 @@
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  // mobile : place pour la barre du bas
+  padding: var(--espace-4) var(--espace-4) calc(var(--hauteur-nav-bas) + var(--espace-6));
+}
+
+main:focus {
+  outline: none;
+}
+
+.plein-ecran main {
+  padding: 0;
+  max-width: none;
+}
+
+// Grand écran : la barre latérale occupe le côté « début de ligne »
+@media (min-width: 900px) {
+  .app:not(.plein-ecran) main {
+    margin-inline-start: var(--largeur-nav);
+    margin-inline-end: 0;
+    padding: var(--espace-6) var(--espace-6) var(--espace-6);
+  }
+}
+
+@media (min-width: 1400px) {
+  .app:not(.plein-ecran) main {
+    margin-inline-start: calc(var(--largeur-nav) + (100vw - var(--largeur-nav) - 1080px) / 2);
+  }
+}
+
+// Lien d'évitement : invisible jusqu'au focus clavier
+.lien-evitement {
+  position: fixed;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--rayon-petit);
+  background: var(--actif);
+  color: var(--actif-texte);
+  font-weight: 700;
+  transform: translateY(-150%);
+  transition: transform 0.2s;
+}
+
+.lien-evitement:focus {
+  transform: none;
+}

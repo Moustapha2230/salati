@@ -1,0 +1,94 @@
+// ─────────────────────────────────────────────────────────────
+//  Thèmes : une classe sur <body>, posée par ThemeService.
+//  Chaque thème ne change que les tokens sémantiques.
+// ─────────────────────────────────────────────────────────────
+
+// Thème « Oualata » : ce sont les valeurs par défaut de :root
+
+// Thème « Chinguetti » : minimal, fond pierre, presque sans ornements
+body.theme-chinguetti {
+  --fond: var(--ksar-pierre);
+  --surface: #f4f0e8;
+  --surface-2: #e0d8ca;
+  --texte-doux: #5e4a3a; // 6,9:1 sur pierre
+  --accent: var(--ksar-brun);
+  --accent-lien: var(--ksar-brun);
+  --deco-1: var(--ksar-brun);
+  --deco-2: #f4f0e8;
+  --bordure: rgba(43, 26, 16, 0.16);
+
+  // les ornements marqués « .ornement » disparaissent
+  .ornement {
+    display: none !important;
+  }
+}
+
+// Mode nuit : fond acacia, texte ocre et chaux, accents indigo
+@mixin nuit {
+  --fond: var(--ksar-acacia);
+  --surface: #3a2617;
+  --surface-2: #4a311e;
+  --texte: var(--ksar-chaux); // 15,3:1
+  --texte-doux: var(--ksar-ocre); // 4,9:1 sur la surface
+  --accent: var(--ksar-indigo);
+  --accent-texte: var(--ksar-chaux);
+  --accent-lien: var(--ksar-sable);
+  --actif: var(--ksar-indigo);
+  --actif-texte: var(--ksar-chaux);
+  --deco-1: var(--ksar-laterite);
+  --deco-2: #3a2617;
+  --deco-3: var(--ksar-ocre);
+  --deco-4: #6d8cc4;
+  --bordure: rgba(201, 139, 58, 0.25);
+  --nav-fond: #1c1009;
+  --focus: var(--ksar-sable);
+  --ombre: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+body.theme-nuit {
+  @include nuit;
+}
+
+// Thème « selon la prière » : l'ambiance suit le moment de la journée
+body.priere-fajr {
+  --fond: var(--ksar-chaux);
+  --surface: #fffaf1;
+  --surface-2: var(--ksar-banco);
+}
+
+body.priere-dhuhr {
+  --fond: var(--ksar-sable); // ocre clair
+  --surface: var(--ksar-banco);
+  --surface-2: #e3c287;
+  --deco-3: var(--ksar-brun);
+}
+
+body.priere-asr,
+body.priere-maghrib {
+  --fond: #e8c3b0; // latérite clair
+  --surface: var(--ksar-chaux);
+  --surface-2: #dfb39c;
+  --texte-doux: #6a3e22; // 5,6:1
+  --deco-2: var(--ksar-banco);
+}
+
+body.priere-maghrib {
+  --fond: #e2b5a0;
+  --surface-2: #d9a68e;
+}
+
+body.priere-isha {
+  @include nuit;
+  --fond: #172c50;
+  --surface: var(--ksar-indigo);
+  --surface-2: #29497f;
+  --texte-doux: var(--ksar-sable); // 7,6:1
+  --accent: var(--ksar-ocre);
+  --accent-texte: var(--ksar-acacia); // 5,8:1
+  --actif: var(--ksar-ocre);
+  --actif-texte: var(--ksar-acacia);
+  --deco-2: var(--ksar-indigo);
+  --deco-4: var(--ksar-sable);
+  --nav-fond: #0f1f3b;
+}

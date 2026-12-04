@@ -1,0 +1,48 @@
+<app-en-tete [titre]="t().ramadanTitre" [sousTitre]="nomLieu()" />
+
+<app-carte>
+  <p class="annonce" [class.moubarak]="infos().enCours">{{ annonce().titre }}</p>
+  <p class="detail">{{ annonce().detail }}</p>
+</app-carte>
+
+<app-losange [separateur]="true" />
+
+<div class="grille">
+  <app-carte [titre]="t().suhoor">
+    <p class="heure chiffres" [class.actif]="repere()?.type === 'suhoor'">{{ heureImsak() }}</p>
+  </app-carte>
+  <app-carte [titre]="t().iftar">
+    <p class="heure chiffres" [class.actif]="repere()?.type === 'iftar'">{{ heureIftar() }}</p>
+  </app-carte>
+</div>
+
+@if (repere(); as r) {
+  <app-arche-niche class="compte entree" fond="var(--accent)" couleur="var(--deco-3)" accent="var(--accent-texte)">
+    <p class="etiquette">
+      {{ r.type === 'iftar' ? t().iftarDans : t().finSuhoorDans }}
+      @if (r.demain) {
+        ({{ t().demain }})
+      }
+    </p>
+    <p class="rebours chiffres" role="timer">{{ tempsRestant() }}</p>
+
+    @if (progression(); as p) {
+      <div
+        class="barre"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-valuenow]="p"
+        [attr.aria-label]="t().dureeJeune"
+      >
+        <div class="remplissage" [style.width.%]="p"></div>
+      </div>
+      <p class="petit">{{ p }} % {{ t().jeuneEcoule }}</p>
+    }
+    <p class="petit">
+      {{ t().dureeJeune }} : <strong class="chiffres">{{ dureeJeune() }}</strong>
+    </p>
+  </app-arche-niche>
+}
+
+<p class="aide">{{ t().ramadanAide }}</p>

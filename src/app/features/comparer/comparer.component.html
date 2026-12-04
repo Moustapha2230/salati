@@ -1,0 +1,81 @@
+<app-en-tete [titre]="t().comparerTitre" [sousTitre]="t().comparerSousTitre" />
+
+<app-carte>
+  <div class="choix">
+    @for (col of ['a', 'b']; track col) {
+      @let ville = col === 'a' ? villeA() : villeB();
+      <div class="colonne">
+        <div class="champ">
+          <label [for]="'ville-' + col">{{ col === 'a' ? t().villeA : t().villeB }}</label>
+          <select [id]="'ville-' + col" (change)="surChoix(col === 'a' ? 'a' : 'b', $event)">
+            @if (horsListe().length) {
+              @for (v of horsListe(); track v.id) {
+                <option [value]="v.id" [selected]="v.id === ville.id">{{ nom(v) }}</option>
+              }
+            }
+            @if (favoris().length) {
+              <optgroup [label]="t().favoris">
+                @for (v of favoris(); track v.id) {
+                  <option [value]="v.id" [selected]="v.id === ville.id">{{ nom(v) }}</option>
+                }
+              </optgroup>
+            }
+            @if (autres().length) {
+              <optgroup [label]="t().rechercheVille">
+                @for (v of autres(); track v.id) {
+                  <option [value]="v.id" [selected]="v.id === ville.id">{{ nom(v) }}</option>
+                }
+              </optgroup>
+            }
+            <optgroup [label]="t().villesMauritanie">
+              @for (v of villesMauritanie; track v.id) {
+                <option [value]="v.id" [selected]="v.id === ville.id">{{ nom(v) }}</option>
+              }
+            </optgroup>
+            <option value="__recherche">{{ t().autreVille }}</option>
+          </select>
+        </div>
+        @if (recherche() === col) {
+          <app-recherche-ville class="recherche" (choisie)="surRecherche($event)" />
+        }
+      </div>
+    }
+  </div>
+
+  <p class="centre">
+    <button type="button" appBouton variante="discret" (click)="inverser()">⇄ {{ t().inverser }}</button>
+  </p>
+</app-carte>
+
+<app-carte>
+  <div class="defilement" tabindex="0" role="region" [attr.aria-label]="t().comparerTitre">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="visually-hidden">{{ t().navPrieres }}</span>
+          </th>
+          <th scope="col">{{ nom(villeA()) }}</th>
+          <th scope="col">{{ nom(villeB()) }}</th>
+          <th scope="col">{{ t().ecart }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (l of lignes(); track l.horaire.cle) {
+          <tr [class.chourouq]="!l.horaire.estPriere">
+            <th scope="row">
+              <span lang="fr">{{ l.horaire.nomFr }}</span>
+              <span class="titre-arabe" lang="ar">{{ l.horaire.nomAr }}</span>
+            </th>
+            <td class="chiffres heure">{{ l.horaire.heure }}</td>
+            <td class="chiffres heure">{{ l.heureB }}</td>
+            <td class="chiffres ecart" [class.plus]="l.ecart > 0" [class.moins]="l.ecart < 0">
+              {{ l.ecart === 0 ? t().memeMoment : t().ecartMinutes(l.ecart) }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="aide">{{ t().ecartAide }}</p>
+</app-carte>

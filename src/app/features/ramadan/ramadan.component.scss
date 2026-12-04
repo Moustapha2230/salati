@@ -1,0 +1,90 @@
+.annonce {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-lien);
+
+  &.moubarak {
+    font-size: 1.5rem;
+  }
+}
+
+.detail {
+  margin: var(--espace-2) 0 0;
+  color: var(--texte-doux);
+}
+
+.grille {
+  display: grid;
+  gap: var(--espace-5);
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 480px) {
+  .grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heure {
+  margin: 0;
+  font-size: clamp(2rem, 1.6rem + 2vw, 2.8rem);
+  font-weight: 700;
+  text-align: center;
+  border-radius: var(--rayon-petit);
+  padding: var(--espace-2);
+
+  &.actif {
+    background: var(--actif);
+    color: var(--actif-texte);
+  }
+}
+
+.compte {
+  display: block;
+  color: var(--accent-texte);
+  text-align: center;
+  max-width: 560px;
+  margin: var(--espace-6) auto 0;
+
+  p {
+    margin: 0;
+  }
+}
+
+.etiquette {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rebours {
+  font-size: clamp(2.2rem, 1.8rem + 2vw, 3rem);
+  font-weight: 700;
+  margin: var(--espace-2) 0 !important;
+}
+
+.barre {
+  height: 12px;
+  margin: var(--espace-3) auto var(--espace-2);
+  max-width: 320px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.remplissage {
+  height: 100%;
+  background: var(--ksar-ocre);
+  transition: width 1s linear;
+}
+
+.petit {
+  font-size: 0.92rem;
+  margin-top: var(--espace-1) !important;
+}
+
+.aide {
+  margin-top: var(--espace-5);
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}

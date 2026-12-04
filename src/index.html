@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>صلاتي · Salati</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Heures de prière, Qibla, Coran, tasbih et adhkar : une application de prière aux couleurs des ksour de Mauritanie."
+    />
+    <meta name="theme-color" content="#a8432a" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="manifest" href="manifest.webmanifest" />
+
+    <!-- Polices : Amiri (arabe) et Cairo (interface) ; mises en cache par le service worker -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap"
+    />
+
+    <script>
+      // Langue et direction appliquées AVANT le démarrage d'Angular (pas de « saut » visuel)
+      try {
+        var p = JSON.parse(localStorage.getItem('salati:parametres') || '{}');
+        if (p.langue === 'ar') {
+          document.documentElement.lang = 'ar';
+          document.documentElement.dir = 'rtl';
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="theme-oualata">
+    <app-root></app-root>
+    <noscript>Cette application a besoin de JavaScript. · يحتاج هذا التطبيق إلى جافاسكريبت.</noscript>
+  </body>
+</html>

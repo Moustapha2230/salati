@@ -1,0 +1,111 @@
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.onglets {
+  display: inline-flex;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--surface-2);
+
+  button {
+    min-height: 40px;
+    min-width: 96px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 700;
+    color: var(--texte-doux);
+    cursor: pointer;
+  }
+
+  button[aria-checked='true'] {
+    background: var(--accent);
+    color: var(--accent-texte);
+  }
+}
+
+.aide {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.cartes {
+  list-style: none;
+  margin: var(--espace-5) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--espace-6) var(--espace-5);
+}
+
+@media (min-width: 1000px) {
+  .cartes {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+app-arche-niche {
+  height: 100%;
+  transition: opacity 0.3s ease;
+}
+
+app-arche-niche.termine {
+  opacity: 0.72;
+}
+
+.arabe {
+  font-size: 1.45rem;
+  line-height: 2;
+  margin: 0 0 var(--espace-3);
+  text-align: center;
+}
+
+.traduction {
+  margin: 0 0 var(--espace-4);
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+.pied {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espace-3);
+}
+
+.source {
+  font-size: 0.8rem;
+  color: var(--texte-doux);
+}
+
+// Compteur rond, comme une perle
+.compteur {
+  flex: none;
+  min-width: 56px;
+  height: 56px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 3px solid var(--deco-3);
+  background: var(--actif);
+  color: var(--actif-texte);
+  font-size: 1.3rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  &:disabled {
+    font-size: 0.9rem;
+    background: var(--surface-2);
+    color: var(--texte);
+    cursor: default;
+  }
+}

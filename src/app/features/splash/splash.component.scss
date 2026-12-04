@@ -1,0 +1,237 @@
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: block;
+  background: #2b1a10;
+}
+
+.splash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #e9c98f; // ciel sable (visible au-dessus de la scène sur téléphone)
+}
+
+.court {
+  background: #2b1a10;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Tout élément animé : transformations depuis sa propre boîte
+.maison,
+.minaret,
+.oeuf {
+  transform-box: fill-box;
+}
+
+// ── Version longue : chorégraphie ────────────────────────────
+.long {
+  animation: splash-ciel 0.7s ease-out both;
+
+  .ciel,
+  .lune,
+  .dune {
+    animation: splash-fondu 0.7s ease-out both;
+  }
+
+  .lune {
+    animation-delay: 0.15s;
+  }
+
+  .dune {
+    animation-delay: 0.3s;
+  }
+
+  // 2. Les maisons s'élèvent depuis le sol, l'une après l'autre
+  .maison {
+    transform-origin: 50% 100%;
+    animation: splash-elever 0.55s cubic-bezier(0.2, 0.8, 0.2, 1.1) both;
+  }
+
+  .m1 {
+    animation-delay: 0.5s;
+  }
+
+  .m2 {
+    animation-delay: 0.75s;
+  }
+
+  .m3 {
+    animation-delay: 1s;
+  }
+
+  .m4 {
+    animation-delay: 1.25s;
+  }
+
+  // 3. Le minaret monte, plus lentement
+  .minaret {
+    transform-origin: 50% 100%;
+    animation: splash-elever 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) 1.5s both;
+  }
+
+  // 4. Les cinq œufs d'autruche « poppent » un par un
+  .oeuf {
+    transform-origin: 50% 50%;
+    animation: splash-pop 0.35s ease-out both;
+  }
+
+  .o1 {
+    animation-delay: 2.2s;
+  }
+
+  .o2 {
+    animation-delay: 2.35s;
+  }
+
+  .o3 {
+    animation-delay: 2.5s;
+  }
+
+  .o4 {
+    animation-delay: 2.65s;
+  }
+
+  .o5 {
+    animation-delay: 2.8s;
+  }
+
+  .sol {
+    animation: splash-fondu 0.5s ease-out 0.3s both;
+  }
+
+  // 5. Le nom apparaît
+  .nom {
+    animation: splash-titre 0.7s ease-out 2.4s both;
+  }
+
+  .sous-titre {
+    animation: splash-fondu 0.6s ease-out 2.7s both;
+  }
+}
+
+// ── Mouvement réduit : un simple fondu, puis on passe à l'accueil ──
+.reduit {
+  animation: splash-sortie 1.8s ease-in-out both;
+}
+
+// ── Titre ────────────────────────────────────────────────────
+.titre {
+  position: absolute;
+  inset-inline: 0;
+  top: 12%;
+  text-align: center;
+  color: #2b1a10;
+  pointer-events: none;
+
+  @media (orientation: portrait) {
+    top: 22%;
+  }
+}
+
+.nom {
+  margin: 0;
+  font-size: clamp(3.4rem, 2.5rem + 5vw, 6rem);
+  line-height: 1.1;
+  color: #8e3822;
+  text-shadow: 0 2px 0 rgba(247, 239, 226, 0.6);
+}
+
+.sous-titre {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #4a2c19;
+}
+
+// ── Bouton « Passer » : au-dessus de la porte ────────────────
+.passer {
+  position: fixed;
+  z-index: 110;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  inset-inline-end: 20px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(247, 239, 226, 0.7);
+  background: rgba(43, 26, 16, 0.55);
+  color: #f7efe2;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.passer:hover {
+  background: rgba(43, 26, 16, 0.8);
+}
+
+// ── Keyframes ────────────────────────────────────────────────
+@keyframes splash-ciel {
+  from {
+    background-color: #2b1a10;
+  }
+}
+
+@keyframes splash-fondu {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes splash-elever {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes splash-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes splash-titre {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes splash-sortie {
+  0% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

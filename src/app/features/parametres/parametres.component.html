@@ -1,0 +1,243 @@
+<app-en-tete [titre]="t().parametresTitre" [sousTitre]="t().parametresSousTitre" />
+
+<div class="sections">
+  <!-- Ville -->
+  <app-carte [titre]="t().ville">
+    <div class="champ">
+      <label for="ville">{{ t().ville }}</label>
+      <select id="ville" (change)="surVille($event)">
+        @if (location.gpsActif()) {
+          <option value="" selected disabled>{{ t().maPosition }}</option>
+        } @else if (location.villeMondeActive()) {
+          <option value="" selected disabled>{{ nomVille(location.ville()) }}</option>
+        }
+        @for (v of location.villes; track v.id) {
+          <option
+            [value]="v.id"
+            [selected]="!location.gpsActif() && !location.villeMondeActive() && p().villeId === v.id"
+          >
+            {{ i18n.langue() === 'ar' ? v.nomAr : v.nomFr }}
+          </option>
+        }
+      </select>
+    </div>
+    <div class="ligne">
+      <button
+        type="button"
+        appBouton
+        variante="contour"
+        [disabled]="location.etat() === 'en-cours'"
+        (click)="location.localiser()"
+      >
+        {{ location.etat() === 'en-cours' ? t().geolocalisation : t().geolocaliser }}
+      </button>
+      @if (location.gpsActif()) {
+        <span class="etat"
+          >{{ t().positionActive }} ({{ location.lieu().latitude }}, {{ location.lieu().longitude }})</span
+        >
+      }
+    </div>
+    @if (location.etat() === 'erreur') {
+      <p class="erreur" role="alert">{{ t().geoErreur }}</p>
+    }
+
+    <app-recherche-ville class="recherche" (choisie)="location.choisir($event)" />
+
+    <app-losange [separateur]="true" [taille]="16" />
+
+    <!-- Favoris -->
+    <h3 class="sous-titre">{{ t().favoris }}</h3>
+    @if (villeFavorisable(); as v) {
+      <div class="ligne">
+        <span class="etat"
+          >{{ t().villeChoisie }} : <strong>{{ nomVille(v) }}</strong></span
+        >
+        <button
+          type="button"
+          appBouton
+          variante="contour"
+          [attr.aria-pressed]="settings.estFavori(v.id)"
+          (click)="settings.basculerFavori(v)"
+        >
+          <span aria-hidden="true">{{ settings.estFavori(v.id) ? '★' : '☆' }}</span> {{ t().ajouterFavori }}
+        </button>
+      </div>
+    }
+    @if (p().favoris.length) {
+      <ul class="favoris">
+        @for (f of p().favoris; track f.id) {
+          <li [class.actuelle]="!location.gpsActif() && location.ville().id === f.id">
+            <button
+              type="button"
+              class="choisir"
+              [attr.aria-label]="t().choisirFavori(nomVille(f))"
+              (click)="location.choisir(f)"
+            >
+              ★ {{ nomVille(f) }}
+            </button>
+            <button
+              type="button"
+              class="retirer"
+              [attr.aria-label]="t().retirerFavori(nomVille(f))"
+              (click)="settings.basculerFavori(f)"
+            >
+              ×
+            </button>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="aide">{{ t().favorisVide }}</p>
+    }
+  </app-carte>
+
+  <!-- Calcul -->
+  <app-carte [titre]="t().calcul">
+    <div class="champ">
+      <label for="methode">{{ t().methode }}</label>
+      <select id="methode" (change)="surMethode($event)">
+        @for (m of methodes(); track m[0]) {
+          <option [value]="m[0]" [selected]="p().methode === m[0]">{{ m[1] }}</option>
+        }
+      </select>
+    </div>
+
+    <fieldset class="groupe">
+      <legend>{{ t().ecole }}</legend>
+      @for (e of ecoles; track e) {
+        <label class="option">
+          <input
+            type="radio"
+            name="ecole"
+            [value]="e"
+            [checked]="p().ecole === e"
+            (change)="settings.modifier('ecole', e)"
+          />
+          {{ t().ecoles[e] }}
+        </label>
+      }
+    </fieldset>
+
+    <fieldset class="groupe">
+      <legend>{{ t().ajustements }}</legend>
+      <p class="aide">{{ t().ajustementsAide }}</p>
+      <ul class="ajustements">
+        @for (c of cles; track c) {
+          <li>
+            <span class="nom">
+              <span class="titre-arabe" lang="ar">{{ noms[c].ar }}</span>
+              <span lang="fr">{{ noms[c].fr }}</span>
+            </span>
+            <span class="heure chiffres">{{ heure(c) }}</span>
+            <span class="reglage">
+              <button type="button" class="pas" [attr.aria-label]="t().moins(nom(c))" (click)="settings.ajuster(c, -1)">
+                −
+              </button>
+              <output class="valeur chiffres" [attr.aria-label]="nom(c)"
+                >{{ p().ajustements[c] > 0 ? '+' : '' }}{{ p().ajustements[c] }}</output
+              >
+              <button type="button" class="pas" [attr.aria-label]="t().plus(nom(c))" (click)="settings.ajuster(c, 1)">
+                +
+              </button>
+            </span>
+          </li>
+        }
+      </ul>
+      <button type="button" appBouton variante="discret" (click)="settings.reinitialiserAjustements()">
+        {{ t().reinitialiser }}
+      </button>
+    </fieldset>
+  </app-carte>
+
+  <!-- Apparence -->
+  <app-carte [titre]="t().apparence">
+    <fieldset class="groupe">
+      <legend>{{ t().langue }}</legend>
+      <div class="ligne">
+        @for (l of langues; track l.code) {
+          <label class="option pastille-langue" [attr.lang]="l.code">
+            <input type="radio" name="langue" [checked]="p().langue === l.code" (change)="i18n.changer(l.code)" />
+            {{ l.nom }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <app-losange [separateur]="true" [taille]="16" />
+
+    <fieldset class="groupe">
+      <legend>{{ t().theme }}</legend>
+      @for (th of themes; track th) {
+        <label class="option theme">
+          <input type="radio" name="theme" [checked]="p().theme === th" (change)="settings.modifier('theme', th)" />
+          <span class="apercu" aria-hidden="true">
+            @for (c of apercus[th]; track $index) {
+              <span [style.background]="c"></span>
+            }
+          </span>
+          {{ t().themes[th] }}
+        </label>
+      }
+    </fieldset>
+  </app-carte>
+
+  <!-- Notifications -->
+  <app-carte [titre]="t().notifications">
+    @if (notifications.permission() === 'indisponible') {
+      <p>{{ t().notifIndisponible }}</p>
+    } @else {
+      <label class="option interrupteur">
+        <input type="checkbox" role="switch" [checked]="p().notifications" (change)="notifications.basculer()" />
+        {{ t().notifActiver }}
+      </label>
+      @if (notifications.permission() === 'denied') {
+        <p class="erreur" role="alert">{{ t().notifRefusee }}</p>
+      }
+      <p class="aide">{{ t().notifLimite }}</p>
+    }
+  </app-carte>
+
+  <!-- Son de l'adhan -->
+  <app-carte [titre]="t().adhanSon">
+    <label class="option interrupteur">
+      <input type="checkbox" role="switch" [checked]="p().adhanSon" (change)="adhan.basculer()" />
+      {{ t().adhanSonActiver }}
+    </label>
+
+    <div class="champ volume">
+      <label for="volume"
+        >{{ t().adhanVolume }} : <span class="chiffres">{{ (p().adhanVolume * 100).toFixed(0) }} %</span></label
+      >
+      <input
+        id="volume"
+        type="range"
+        min="0"
+        max="100"
+        step="5"
+        [value]="p().adhanVolume * 100"
+        (input)="surVolume($event)"
+      />
+    </div>
+
+    <fieldset class="groupe" [disabled]="!p().adhanSon">
+      <legend>{{ t().adhanPrieres }}</legend>
+      <div class="ligne">
+        @for (c of clesPrieres; track c) {
+          <label class="option pastille-langue">
+            <input type="checkbox" [checked]="p().adhanPrieres[c]" (change)="settings.basculerAdhanPriere(c)" />
+            {{ nom(c) }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="ligne">
+      @if (adhan.enLecture()) {
+        <button type="button" appBouton variante="contour" (click)="adhan.arreter()">■ {{ t().arreter }}</button>
+      } @else {
+        <button type="button" appBouton variante="contour" (click)="adhan.jouer()">▶ {{ t().ecouter }}</button>
+      }
+    </div>
+    <p class="aide">{{ t().adhanAide }}</p>
+  </app-carte>
+</div>

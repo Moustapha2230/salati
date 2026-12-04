@@ -1,0 +1,146 @@
+// Mobile d'abord : barre fixée en bas de l'écran
+.barre {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  background: var(--nav-fond);
+  color: var(--nav-texte);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.marque,
+.frise-bas {
+  display: none;
+}
+
+ul {
+  display: flex;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  height: var(--hauteur-nav-bas);
+}
+
+li {
+  flex: 1;
+  display: flex;
+}
+
+.bureau-seul {
+  display: none;
+}
+
+a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: var(--nav-texte);
+  text-decoration: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  position: relative;
+  transition: color var(--duree);
+}
+
+a.actif {
+  color: var(--nav-actif);
+}
+
+// Petit losange ocre au-dessus de l'entrée active
+a.actif::before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--ksar-ocre);
+  transform: rotate(45deg);
+}
+
+.icone {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// Grand écran : barre latérale, côté début de ligne (gauche en français, droite en arabe)
+@media (min-width: 900px) {
+  .barre {
+    top: 0;
+    bottom: 0;
+    inset-inline-end: auto;
+    width: var(--largeur-nav);
+    display: flex;
+    flex-direction: column;
+    padding: var(--espace-5) var(--espace-3) 0;
+    box-shadow: none;
+    // 11 entrées : on fait défiler la barre sur les écrans peu hauts
+    overflow-y: auto;
+  }
+
+  .marque {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-5);
+  }
+
+  .nom {
+    font-size: 2.2rem;
+    color: var(--ksar-chaux);
+    line-height: 1.2;
+  }
+
+  ul {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 4px;
+    height: auto;
+    flex: 1;
+  }
+
+  li,
+  .bureau-seul {
+    display: flex;
+    flex: none;
+  }
+
+  a {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--espace-3);
+    padding: 10px 14px;
+    border-radius: var(--rayon-petit);
+    font-size: 1rem;
+  }
+
+  a:hover {
+    background: rgba(201, 139, 58, 0.12);
+  }
+
+  a.actif {
+    background: rgba(201, 139, 58, 0.18);
+  }
+
+  a.actif::before {
+    top: 50%;
+    inset-inline-start: -2px;
+    margin-top: -3.5px;
+  }
+
+  .frise-bas {
+    display: block;
+    margin-inline: calc(-1 * var(--espace-3));
+  }
+}

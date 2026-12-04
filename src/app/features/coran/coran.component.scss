@@ -1,0 +1,229 @@
+// Fond « papier ancien » : banco légèrement veiné, texte brun
+:host {
+  display: block;
+  --papier: #f1e2c4;
+  --encre: #3b2414;
+}
+
+:host-context(body.theme-nuit),
+:host-context(body.priere-isha) {
+  --papier: #3a2617;
+  --encre: #f3e6cf;
+}
+
+app-bordure-cuir {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+    radial-gradient(ellipse at 80% 90%, rgba(122, 74, 42, 0.12), transparent 60%), var(--papier);
+  color: var(--encre);
+  border-radius: var(--rayon-petit);
+  padding: 6px 0;
+  box-shadow: var(--ombre);
+}
+
+// ── Liste ────────────────────────────────────────────────────
+.titre-liste {
+  color: var(--encre);
+}
+
+.liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+
+  a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--espace-4);
+    padding: 12px 10px;
+    border-radius: var(--rayon-petit);
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted rgba(122, 74, 42, 0.35);
+  }
+
+  a:hover {
+    background: rgba(201, 139, 58, 0.14);
+  }
+}
+
+// Numéro dans un losange
+.rang {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px solid var(--ksar-laterite);
+    transform: rotate(45deg);
+  }
+}
+
+.noms {
+  display: grid;
+}
+
+.nom-fr {
+  font-weight: 700;
+}
+
+.details {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.nom-ar {
+  font-size: 1.6rem;
+  color: var(--ksar-laterite);
+}
+
+:host-context(body.theme-nuit) .nom-ar,
+:host-context(body.priere-isha) .nom-ar {
+  color: var(--ksar-sable);
+}
+
+.note {
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+  margin-top: var(--espace-4);
+}
+
+// ── Lecture ──────────────────────────────────────────────────
+.barre-lecture {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-4);
+}
+
+.bascule {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ksar-laterite);
+  }
+}
+
+.entete-sourate {
+  text-align: center;
+
+  h1 {
+    font-size: clamp(2rem, 1.6rem + 2vw, 2.8rem);
+    margin: 0;
+    color: var(--ksar-laterite);
+  }
+}
+
+:host-context(body.theme-nuit) .entete-sourate h1,
+:host-context(body.priere-isha) .entete-sourate h1 {
+  color: var(--ksar-sable);
+}
+
+.sous-titre {
+  margin: 4px 0 0;
+  opacity: 0.85;
+}
+
+.basmala {
+  text-align: center;
+  font-size: 1.7rem;
+  margin: 0 0 var(--espace-4);
+}
+
+.versets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    padding: var(--espace-3) var(--espace-2) var(--espace-3);
+    border-bottom: 1px dotted rgba(122, 74, 42, 0.35);
+    scroll-margin-top: 24px;
+  }
+
+  li.marque {
+    background: rgba(31, 58, 104, 0.08);
+    border-inline-start: 4px solid var(--ksar-indigo);
+  }
+}
+
+.texte {
+  font-size: 1.75rem;
+  line-height: 2.2;
+  margin: 0;
+  text-align: right;
+}
+
+.numero {
+  color: var(--ksar-laterite);
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+
+.traduction {
+  margin: 4px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.signet {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  svg {
+    width: 14px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  &[aria-pressed='true'] svg {
+    fill: var(--ksar-laterite);
+    stroke: var(--ksar-laterite);
+  }
+
+  &:hover {
+    background: rgba(201, 139, 58, 0.18);
+  }
+}
+
+.voisines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espace-3);
+  margin-top: var(--espace-5);
+}

@@ -1,0 +1,94 @@
+<div class="splash fondu-autorise" [class]="mode()" (animationend)="surAnimationFin($event)">
+  @if (mode() !== 'court') {
+    <svg
+      class="scene"
+      [attr.viewBox]="viewBox"
+      [attr.preserveAspectRatio]="cadrage"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <!-- 1. Ciel sable, lune blanche, dune ocre -->
+      <g class="ciel">
+        <rect x="-400" y="-300" width="1200" height="600" fill="#e9c98f" />
+        <rect x="-400" y="150" width="1200" height="110" fill="#f3e6cf" opacity="0.45" />
+        @for (e of etoiles; track $index) {
+          <circle [attr.cx]="e.x" [attr.cy]="e.y" [attr.r]="e.r" fill="#f7efe2" />
+        }
+      </g>
+      <g class="lune">
+        <circle cx="318" cy="64" r="20" fill="#f7efe2" />
+        <circle cx="329" cy="57" r="17" fill="#e9c98f" />
+      </g>
+      <path
+        class="dune"
+        d="M-400 226Q-200 200 0 222Q70 196 150 214T300 206T400 214Q600 200 800 220V300H-400Z"
+        fill="#c98b3a"
+      />
+
+      <!-- 2. Les maisons du ksar s'élèvent une à une -->
+      @for (m of maisons; track $index) {
+        <g class="maison" [class]="'m' + ($index + 1)">
+          <path [attr.d]="m.mur" fill="#a8432a" />
+          <path [attr.d]="m.ombre" fill="#8e3822" />
+          <path [attr.d]="m.creneaux" fill="#a8432a" />
+          <path [attr.d]="m.cadrePorte" fill="none" stroke="#f7efe2" stroke-width="2.2" />
+          <path [attr.d]="m.triangles" fill="#f7efe2" />
+          <path [attr.d]="m.porte" fill="#2b1a10" />
+          @for (f of m.fenetres; track $index) {
+            <rect [attr.x]="f.x" [attr.y]="f.y" width="7" height="7" fill="#2b1a10" />
+          }
+        </g>
+      }
+
+      <!-- 3. Le minaret carré de Chinguetti et sa mosquée -->
+      <g class="minaret">
+        <path [attr.d]="mosquee.mur" fill="#b0583a" />
+        <path [attr.d]="mosquee.creneaux" fill="#b0583a" />
+        <path [attr.d]="mosquee.porte" fill="#2b1a10" />
+        <path [attr.d]="minaret.corps" fill="#b45f3f" />
+        <path [attr.d]="minaret.ombre" fill="#8e3822" opacity="0.7" />
+        <path [attr.d]="minaret.assises" fill="none" stroke="#7a3520" stroke-width="0.8" opacity="0.8" />
+        <path [attr.d]="minaret.creneaux" fill="#b45f3f" />
+        @for (f of minaret.meurtrieres; track $index) {
+          <rect [attr.x]="f.x" [attr.y]="f.y" width="3" height="7" fill="#2b1a10" />
+        }
+      </g>
+
+      <!-- 4. Les cinq œufs d'autruche : un par prière -->
+      @for (o of minaret.oeufs; track $index) {
+        <ellipse
+          class="oeuf"
+          [class]="'o' + ($index + 1)"
+          [attr.cx]="o.x"
+          [attr.cy]="o.y"
+          rx="2.3"
+          ry="3.1"
+          fill="#f7efe2"
+          stroke="#7a4a2a"
+          stroke-width="0.4"
+        />
+      }
+
+      <!-- Sable du premier plan -->
+      <path class="sol" d="M-400 250H800V300H-400Z" fill="#dcae6a" />
+      <path class="sol" d="M-400 262Q0 252 200 260T800 258V300H-400Z" fill="#d39f58" />
+    </svg>
+  }
+
+  <!-- 5. Le nom de l'application -->
+  <div class="titre">
+    <h1 class="nom titre-arabe" lang="ar">صلاتي</h1>
+    <p class="sous-titre" lang="fr">Les cinq prières, au rythme du ksar</p>
+  </div>
+
+  <p class="visually-hidden" role="status">{{ i18n.t().chargementApp }}</p>
+</div>
+
+<!-- 6. La porte en acacia se referme, puis s'ouvrira sur l'accueil -->
+@if (mode() === 'long') {
+  <app-porte-acacia mode="fermeture" [delai]="3.1" (fini)="porteFermee()" />
+} @else if (mode() === 'court') {
+  <app-porte-acacia mode="apparition" (fini)="porteFermee()" />
+}
+
+<button type="button" class="passer" (click)="passer()">{{ i18n.t().passer }}</button>

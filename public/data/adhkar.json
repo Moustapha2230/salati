@@ -1,0 +1,62 @@
+[
+  {
+    "id": "asbahna",
+    "moment": "les-deux",
+    "arabeMatin": "أَصْبَحْنَا وَأَصْبَحَ ٱلْمُلْكُ لِلَّهِ، وَٱلْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا ٱللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ ٱلْمُلْكُ وَلَهُ ٱلْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+    "arabeSoir": "أَمْسَيْنَا وَأَمْسَى ٱلْمُلْكُ لِلَّهِ، وَٱلْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا ٱللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ ٱلْمُلْكُ وَلَهُ ٱلْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+    "traductionMatin": "Nous voici au matin, et la royauté appartient à Allah. Louange à Allah. Nulle divinité sauf Allah, Seul, sans associé ; à Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+    "traductionSoir": "Nous voici au soir, et la royauté appartient à Allah. Louange à Allah. Nulle divinité sauf Allah, Seul, sans associé ; à Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+    "repetitions": 1,
+    "source": "Muslim, 2723"
+  },
+  {
+    "id": "bika",
+    "moment": "les-deux",
+    "arabeMatin": "ٱللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ ٱلنُّشُورُ",
+    "arabeSoir": "ٱللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ ٱلْمَصِيرُ",
+    "traductionMatin": "Ô Allah, c’est par Toi que nous atteignons le matin et le soir, par Toi que nous vivons et mourons, et vers Toi est la résurrection.",
+    "traductionSoir": "Ô Allah, c’est par Toi que nous atteignons le soir et le matin, par Toi que nous vivons et mourons, et vers Toi est le retour.",
+    "repetitions": 1,
+    "source": "At-Tirmidhi, 3391"
+  },
+  {
+    "id": "radhitu",
+    "moment": "les-deux",
+    "arabeMatin": "رَضِيتُ بِٱللَّهِ رَبًّا، وَبِٱلْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+    "traductionMatin": "Je suis satisfait d’Allah comme Seigneur, de l’islam comme religion et de Muhammad ﷺ comme prophète.",
+    "repetitions": 3,
+    "source": "Abu Dawud, 5072"
+  },
+  {
+    "id": "bismillah",
+    "moment": "les-deux",
+    "arabeMatin": "بِسْمِ ٱللَّهِ ٱلَّذِي لَا يَضُرُّ مَعَ ٱسْمِهِ شَيْءٌ فِي ٱلْأَرْضِ وَلَا فِي ٱلسَّمَاءِ وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+    "traductionMatin": "Au nom d’Allah, avec le nom de qui rien ne peut nuire, ni sur la terre ni dans le ciel ; Il est Celui qui entend tout, qui sait tout.",
+    "repetitions": 3,
+    "source": "Abu Dawud, 5088 · At-Tirmidhi, 3388"
+  },
+  {
+    "id": "hasbiya",
+    "moment": "les-deux",
+    "arabeMatin": "حَسْبِيَ ٱللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ ٱلْعَرْشِ ٱلْعَظِيمِ",
+    "traductionMatin": "Allah me suffit ; nulle divinité sauf Lui. En Lui je place ma confiance, et Il est le Seigneur du Trône immense.",
+    "repetitions": 7,
+    "source": "Abu Dawud, 5081"
+  },
+  {
+    "id": "aoudhou",
+    "moment": "soir",
+    "arabeMatin": "أَعُوذُ بِكَلِمَاتِ ٱللَّهِ ٱلتَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+    "traductionMatin": "Je cherche refuge dans les paroles parfaites d’Allah contre le mal de ce qu’Il a créé.",
+    "repetitions": 3,
+    "source": "Muslim, 2709"
+  },
+  {
+    "id": "subhanallah",
+    "moment": "les-deux",
+    "arabeMatin": "سُبْحَانَ ٱللَّهِ وَبِحَمْدِهِ",
+    "traductionMatin": "Gloire et louange à Allah.",
+    "repetitions": 100,
+    "source": "Muslim, 2692"
+  }
+]

@@ -1,0 +1,201 @@
+.sections {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+@media (min-width: 1100px) {
+  .sections {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+  margin-top: var(--espace-3);
+}
+
+.etat,
+.aide {
+  font-size: 0.88rem;
+  color: var(--texte-doux);
+}
+
+.erreur {
+  color: var(--accent-lien);
+  font-weight: 600;
+}
+
+.groupe {
+  border: none;
+  margin: var(--espace-4) 0 0;
+  padding: 0;
+
+  legend {
+    font-weight: 700;
+    margin-bottom: var(--espace-2);
+    padding: 0;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--accent);
+  }
+}
+
+.pastille-langue {
+  padding: 4px 14px;
+  border: 1.5px solid var(--bordure);
+  border-radius: 999px;
+}
+
+.theme .apercu {
+  display: inline-flex;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--bordure);
+
+  span {
+    width: 12px;
+    height: 24px;
+  }
+}
+
+// ── Ajustements ──────────────────────────────────────────────
+.ajustements {
+  list-style: none;
+  margin: 0 0 var(--espace-2);
+  padding: 0;
+  display: grid;
+  gap: 4px;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: var(--espace-3);
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--bordure);
+  }
+}
+
+.nom {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  .titre-arabe {
+    font-size: 1.2rem;
+  }
+}
+
+.heure {
+  color: var(--texte-doux);
+}
+
+.reglage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pas {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bordure);
+  background: var(--surface-2);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent-lien);
+  }
+}
+
+.valeur {
+  min-width: 2.6em;
+  text-align: center;
+  font-weight: 700;
+}
+
+// ── Recherche et favoris ─────────────────────────────────────
+.recherche {
+  margin-top: var(--espace-4);
+}
+
+.sous-titre {
+  font-size: 1rem;
+  margin: 0 0 var(--espace-2);
+}
+
+.favoris {
+  list-style: none;
+  margin: var(--espace-3) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+
+  li {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1.5px solid var(--bordure);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+
+  li.actuelle {
+    border-color: var(--accent-lien);
+    background: var(--actif);
+    color: var(--actif-texte);
+  }
+
+  button {
+    min-height: 40px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .choisir {
+    padding-inline: 14px 6px;
+  }
+
+  .retirer {
+    padding-inline: 10px 14px;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+}
+
+// ── Son de l'adhan ───────────────────────────────────────────
+.volume {
+  margin-top: var(--espace-3);
+
+  input[type='range'] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+}
+
+fieldset[disabled] {
+  opacity: 0.55;
+}
